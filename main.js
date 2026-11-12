@@ -1,9 +1,9 @@
-/*// Import the HTTP module. The node: prefix is used to import
-// built-in modules.
-import http from "node:http";
-import { indexPage } from "./pages/index.js";
+import "dotenv/config";
+import { connectDB } from "./db/connect.js";
 
-// Create the server.
+await connectDB();
+
+/*// Create the server.
 let server = http.createServer((request, response) => {
   // Write the response headers. In that case we specify that
   // the response status is 200 (OK) and that the content is HTML.
@@ -23,7 +23,7 @@ server.listen(8080, "localhost", () => {
 
 import express from "express";
 // Import the `indexPage` function from the `pages/index.js` file.
-import { indexPage } from "./pages/index.js";
+import { indexPage } from "./public/index.js";
 
 // Create an Express application.
 let app = express();
@@ -61,10 +61,6 @@ app.put("/orders/:orderId", (request, response) => {
 
 app.delete("/orders/:orderId", (request, response) => {
   // Delete something and return a response.
-});
-
-app.get("/users/?????", (request, response) => {
-  // Handle some user request.
 });
 
 app.get("/users/:userId", (request, response) => {
