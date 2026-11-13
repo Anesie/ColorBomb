@@ -4,8 +4,10 @@ import bcrypt from "bcrypt";
 const statsSchema = new mongoose.Schema(
     {
         gamesPlayed: { type: Number, default: 0, min: 0 },
-        wins:        { type: Number, default: 0, min: 0 },
-        kills:       { type: Number, default: 0, min: 0 },
+        wins: { type: Number, default: 0, min: 0 },
+        loses: { type: Number, default: 0, min: 0 },
+        draws: {type: Number, default: 0, min: 0 },
+        kills: { type: Number, default: 0, min: 0 },
         deaths:      { type: Number, default: 0, min: 0 },
         totalScore:  { type: Number, default: 0 },
     },
@@ -14,7 +16,6 @@ const statsSchema = new mongoose.Schema(
 
 const settingsSchema = new mongoose.Schema(
     {
-        color: { type: String, default: "red", enum: ["red", "blue", "green", "yellow"] },
         keys: {
             up:    { type: String, default: "z" },
             down:  { type: String, default: "s" },

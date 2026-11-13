@@ -14,8 +14,6 @@ const playerResultSchema = new mongoose.Schema(
         kills: { type: Number, default: 0, min: 0},
         deaths: { type: Number, default: 0, min: 0 },
         score: { type: Number, default: 0 },
-        survived: { type: Boolean, default: false},
-        
     },
     { _id: false }
 ); //team est dans Game.js puisque les joeurs peutent changer de teams quand elles veutent
@@ -36,6 +34,7 @@ const gameSchema = new mongoose.Schema(
         map: { type: String, default: "classic" },
         startedAt: { type: Date, required: true },
         endedAt: { type: Date, required: true },
+        planDurationSec: { type: Number, default: 90, min: 1},
         winnerTeam: { type: String, enum: [...TEAMS, null], default: null },
         teams: {
             type: [teamResultSchema],
@@ -63,7 +62,8 @@ const gameSchema = new mongoose.Schema(
                 },
             ],
         },
-    }
+    },
+    { timestamp: true }
 );
 
 // Validations qui comparent plusieurs champs entre eux
@@ -84,5 +84,8 @@ gameSchema.pre("validate", function () {
         }
     }
 });
+
+gameSchema.index({ endedAt: -1}); //pour consulter les historiques de parties récents; -1 = décroissant
+gameSchema.index({"players.user": 1 }); // pour faciliter la consultation des historiques d'une joueuse
 
 export const Game = mongoose.model("Game", gameSchema);
