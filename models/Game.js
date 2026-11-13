@@ -45,17 +45,23 @@ const gameSchema = new mongoose.Schema(
                     message: "Une partie doit contenir au moins 2 équipes",
                 },
                 {
-                    validator: (arr) => new Set(arr.map((t) => t.name)).size === arr.length,
-                    message: "Une équipe ne peut apparaître qu'une seule fois",
+                    validator: (arr) => new Set(arr.map((p) => p.team)).size === 2,
+                    message: "Chaque joueur doit appartenir à une équipe différente",
                 },
             ],
         },
         players: {
             type: [playerResultSchema],
-            validate: {
-                validator: (arr) => arr.length >= 2,
-                message: "Une partie doit contenir au moins 2 joueurs",
-            },
+            validate: [
+                {
+                    validator: (arr) => arr.length >= 2 && arr.length <= 4,
+                    message: "Une partie doit contenir au moins 2 joueurs",
+                },
+                {
+                    validator: (arr) => new Set(arr.map((p) => p.team)).size === arr.length,
+                    message: "Chaque joueur doit appartenir à une équipe différente"
+                },
+            ],
         },
     }
 );
