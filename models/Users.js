@@ -58,7 +58,7 @@ userSchema.statics.register = async function (username, password) {
     if (typeof password !== "string" || password.length < 6 || password.length > 72) {
         throw new Error("Le mot de passe doit contenir entre 6 et 72 caractères");
     }
-    const passwordHash = await bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, 10); //10 est le cout de bcrypt
     try {
         return await this.create({ username, passwordHash });
     } catch (err) {
