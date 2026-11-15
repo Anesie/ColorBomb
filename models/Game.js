@@ -30,6 +30,10 @@ const teamResultSchema = new mongoose.Schema(
 
 const gameSchema = new mongoose.Schema(
     {
+        // Identifiant unique de la partie, généré par le serveur de jeu au début du match.
+        // L'index unique empêche d'enregistrer deux fois la même partie (retry réseau).
+        // roomId seul ne suffit pas : une salle peut enchaîner plusieurs parties.
+        matchId: { type: String, required: true, unique: true },
         roomId: { type: String },
         map: { type: String, default: "classic" },
         startedAt: { type: Date, required: true },
@@ -40,12 +44,12 @@ const gameSchema = new mongoose.Schema(
             type: [teamResultSchema],
             validate: [
                 {
-                    validator: (arr) => arr.length >= 2,
-                    message: "Une partie doit contenir au moins 2 équipes",
+                    validator: (arr) => arr.length >= 2 && arr.length <= 4,
+                    message: "Une partie doit contenir entre 2 et 4 équipes",
                 },
                 {
-                    validator: (arr) => new Set(arr.map((p) => p.team)).size === 2,
-                    message: "Chaque joueur doit appartenir à une équipe différente",
+                    validator: (arr) => new Set(arr.map((t) => t.name)).size === arr.length,
+                    message: "Une équipe ne peut apparaître qu'une seule fois",
                 },
             ],
         },
@@ -54,16 +58,20 @@ const gameSchema = new mongoose.Schema(
             validate: [
                 {
                     validator: (arr) => arr.length >= 2 && arr.length <= 4,
-                    message: "Une partie doit contenir au moins 2 joueurs",
+                    message: "Une partie doit contenir entre 2 et 4 joueurs",
                 },
                 {
                     validator: (arr) => new Set(arr.map((p) => p.team)).size === arr.length,
-                    message: "Chaque joueur doit appartenir à une équipe différente"
+                    message: "Chaque joueur doit appartenir à une équipe différente",
+                },
+                {
+                    validator: (arr) => new Set(arr.map((p) => String(p.user))).size === arr.length,
+                    message: "Un même utilisateur ne peut apparaître qu'une seule fois",
                 },
             ],
         },
     },
-    { timestamp: true }
+    { timestamps: true }
 );
 
 // Validations qui comparent plusieurs champs entre eux
@@ -81,6 +89,14 @@ gameSchema.pre("validate", function () {
     for (const p of this.players) {
         if (!teamNames.has(p.team)) {
             this.invalidate("players", `Le joueur ${p.username} est dans l'équipe ${p.team}, absente de teams`);
+        }
+    }
+
+    // teams est un résumé des joueurs : il doit être cohérent avec players
+    for (const t of this.teams) {
+        const members = this.players.filter((p) => p.team === t.name);
+        if (members.length !== t.players) {
+            this.invalidate("teams", `L'équipe ${t.name} déclare ${t.players} joueur(s) mais en contient ${members.length}`);
         }
     }
 });
