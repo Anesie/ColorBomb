@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Bombs - Options</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  
+  <header>
+    <div class="header-logo">
+      <img src="/logo.svg" alt="Logo Color Bombs" class="logo">
+    </div>
+  
+    <div class="header-content">
+      <h1 class="titre-site">Color Bombs</h1>
+    
+  </header>
+
+  <main class="options-container">
+    <h2 id="title-options">Options</h2>
+
+    <!-- Choix de la langue -->
+    <div class="option-group">
+      <label for="lang-select" id="label-lang">Langue :</label>
+      <select id="lang-select">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <!-- Réglage du son -->
+    <div class="option-group">
+      <label for="volume-slider" id="label-sound">Volume du son :</label>
+      <input type="range" id="volume-slider" min="0" max="100" value="80">
+      <button type="button" id="mute-btn">Couper le son</button>
+    </div>
+
+    <button type="button" class="nav-btn" onclick="location.href='/index.html'" id="btn-back">
+      Retour
+    </button>
+  </main>
+
+  <script src="index.js"></script>
+  <script src="menu.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
