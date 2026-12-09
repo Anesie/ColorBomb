@@ -1,5 +1,6 @@
+
 const express       = require('express');
-const session       = require('express-session');
+const session = require("express-session");
 // const SQLiteStore   = require('connect-sqlite3')(session);
 const bcrypt        = require('bcrypt');
 const multer        = require('multer');
@@ -62,8 +63,8 @@ app.get('/api/user', (req, res) => {
   res.json({ username: req.session.username });
 });
 
-// --- API ---
 /*
+// --- API ---
 app.get('/api/...', (req, res) => {
   ...
 });
@@ -91,6 +92,7 @@ app.post(
 );
 */
 
+
 // --- HTML pages ---
 app.get('/connexion.html',                (req,res) => res.sendFile(path.join(__dirname,'/public/connexion.html')));
 app.get('/board1.html', //requireLogin,
@@ -103,14 +105,14 @@ app.get('/',                              (req,res) => res.sendFile(path.join(__
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
-/*
+
 
 // --- Démarrer le serveur ---
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
 
-
+/*
 // Import the HTTP module. The node: prefix is used to import
 // built-in modules.
 import http from "node:http";
@@ -199,4 +201,5 @@ app.get("/users/:userId/orders/:orderId", (request, response) => {
   response.set("Content-Type", "text/plain");
   response.send(`Hello ${userId}, your order ID is ${orderId}`);
 });
+
 */
