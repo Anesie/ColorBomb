@@ -103,14 +103,14 @@ app.get('/',                              (req,res) => res.sendFile(path.join(__
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 
-/*
+
 
 // --- Démarrer le serveur ---
 app.listen(PORT, () => {
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
 
-
+/*
 // Import the HTTP module. The node: prefix is used to import
 // built-in modules.
 import http from "node:http";
