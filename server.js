@@ -1,5 +1,8 @@
+
+
 const express       = require('express');
-const session       = require('express-session');
+const session = require("express-session");
+>>>>>>> 24c9d6f3926bafdcd49c0627998fbf19f7cc9d3f
 // const SQLiteStore   = require('connect-sqlite3')(session);
 const bcrypt        = require('bcrypt');
 const multer        = require('multer');
@@ -62,8 +65,13 @@ app.get('/api/user', (req, res) => {
   res.json({ username: req.session.username });
 });
 
+<<<<<<< HEAD
 // --- API ---
 /*
+=======
+/*
+// --- API ---
+>>>>>>> 24c9d6f3926bafdcd49c0627998fbf19f7cc9d3f
 app.get('/api/...', (req, res) => {
   ...
 });
@@ -91,6 +99,10 @@ app.post(
 );
 */
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 24c9d6f3926bafdcd49c0627998fbf19f7cc9d3f
 // --- HTML pages ---
 app.get('/connexion.html',                (req,res) => res.sendFile(path.join(__dirname,'/public/connexion.html')));
 app.get('/board1.html', //requireLogin,
@@ -199,4 +211,8 @@ app.get("/users/:userId/orders/:orderId", (request, response) => {
   response.set("Content-Type", "text/plain");
   response.send(`Hello ${userId}, your order ID is ${orderId}`);
 });
+<<<<<<< HEAD
+=======
+
+>>>>>>> 24c9d6f3926bafdcd49c0627998fbf19f7cc9d3f
 */
