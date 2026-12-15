@@ -3,6 +3,7 @@ const router  = express.Router();
 
 module.exports = (db, hashPassword, comparePassword) => {
 
+  // Connexion ou inscription (selon la case "register")
   router.post('/login', express.urlencoded({ extended: true }), async (req, res) => {
     const { username, password, register } = req.body;
 
@@ -17,7 +18,7 @@ module.exports = (db, hashPassword, comparePassword) => {
           'INSERT INTO users (username, password_hash) VALUES (?, ?)',
           [username, hash],
           function(err) {
-            if (err) return res.status(500).json({ error: 'Impossible de créer user' });
+            if (err) return res.status(500).json({ error: 'Impossible de créer le joueur' });
             req.session.userId   = this.lastID;
             req.session.username = username;
             return res.json({ username });
@@ -40,7 +41,7 @@ module.exports = (db, hashPassword, comparePassword) => {
     });
   });
 
-  //Deconnection
+  // Déconnexion
   router.post('/logout', (req, res) => {
     req.session.destroy(err => {
       if (err) return res.status(500).json({ error: 'Impossible de se déconnecter' });
@@ -49,7 +50,7 @@ module.exports = (db, hashPassword, comparePassword) => {
     });
   });
 
-  //utilisateur
+  // Joueur connecté
   router.get('/user', (req, res) => {
     if (!req.session.userId) return res.status(401).json({ error: 'Non connecté' });
     res.json({ username: req.session.username });
@@ -57,5 +58,3 @@ module.exports = (db, hashPassword, comparePassword) => {
 
   return router;
 };
-
-
