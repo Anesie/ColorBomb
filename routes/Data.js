@@ -26,5 +26,80 @@ export default function dataRouter(requireLogin) {
     }
   });
 
+  router.get('/me/stats', requireLogin, async (req, res) => {
+    try {
+      const user = await User.findById(req.session.userId).select('username stats');
+      if (!user) {
+        return res.status(404).json({ error: 'Utilisateur introuvable' });
+      }
+      res.json(user);
+    } catch (err) {
+      console.error('Erreur /api/me/stats :', err);
+      res.status(500).json({ error: 'Erreur serveur' });
+    }
+  });
+
+  router.get('/me/settings', requireLogin, async (req, res) => {
+    try {
+      const user = await User.findById(req.session.userId).select('settings');
+      if (!user) {
+        return res.status(404).json({ error: 'Utilisateur introuvable' });
+      }
+      res.json(user.settings.keys);
+    } catch (err) {
+      console.error('Erreur GET /api/me/settings :', err);
+      res.status(500).json({ error: 'Erreur serveur' });
+    }
+  });
+
+  router.put('/me/settings', requireLogin, async (req, res) => {
+    const body = req.body ?? {};
+    const allowed = ['up', 'down', 'left', 'right', 'bomb'];
+    const update = {};
+  
+    for (const name of allowed) {
+      const value = body[name];
+      if (value === undefined) continue;
+  
+      if (typeof value !== 'string' || value.length === 0 || value.length > 20) {
+        return res.status(400).json({ error: 'Touche invalide pour ' + name });
+      }
+      update['settings.keys.' + name] = value;
+    }
+  
+    if (Object.keys(update).length === 0) {
+      return res.status(400).json({ error: 'Aucune touche à modifier' });
+    }
+  
+    try {
+      const user = await User.findByIdAndUpdate(
+        req.session.userId,
+        { $set: update },
+        { returnDocument: 'after', runValidators: true }
+      ).select('settings');
+  
+      if (!user) {
+        return res.status(404).json({ error: 'Utilisateur introuvable' });
+      }
+      res.json(user.settings.keys);
+    } catch (err) {
+      console.error('Erreur PUT /api/me/settings :', err);
+      res.status(500).json({ error: 'Erreur serveur' });
+    }
+  });
+
+  router.get('/me/games', requireLogin, async (req, res) => {
+    try {
+      const games = await Game.find({ 'players.user': req.session.userId })
+        .sort({ endedAt: -1 })
+        .limit(20)
+        .select('matchId map startedAt endedAt winnerTeam players');
+      res.json(games);
+    } catch (err) {
+      console.error('Erreur /api/me/games :', err);
+      res.status(500).json({ error: 'Erreur serveur' });
+    }
+  });
+
   return router;
 }

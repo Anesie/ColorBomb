@@ -9,6 +9,7 @@ import path          from 'node:path';
 import { connectDB } from './db/connect.js';
 import authRouter    from './routes/Auth.js';
 import pageRouter from './routes/Page.js';
+import dataRouter from './routes/Data.js';
 
 const __dirname = import.meta.dirname;
 
@@ -45,6 +46,7 @@ function requireLogin(req, res, next) {
 
 // --- Authentication routes (/api/login, /api/logout, /api/user) ---
 app.use('/api', authRouter);
+app.use('/api', dataRouter(requireLogin));
 
 /*
 // --- API ---
