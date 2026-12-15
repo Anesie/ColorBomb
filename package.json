@@ -1,5 +1,5 @@
 {
-  "name": "projetweb-client-",
+  "name": "ColorBomb",
   "version": "1.0.0",
   "description": "Package ",
   "main": "hello.js",
@@ -76,12 +76,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Anesie/ProjetWeb-Client-.git"
+    "url": "git+https://github.com/Anesie/ColorBomb.git"
   },
   "author": "MARTINIANI Anesie",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/Anesie/ProjetWeb-Client-/issues"
+    "url": "https://github.com/Anesie/ColorBomb/issues"
   },
-  "homepage": "https://github.com/Anesie/ProjetWeb-Client-#readme"
+  "homepage": "https://github.com/Anesie/ColorBomb#readme"
 }
