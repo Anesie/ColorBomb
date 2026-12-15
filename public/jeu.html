@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Bombs - Partie</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <header>
+    <div class="header-logo">
+      <img src="/logo.svg" alt="Logo Color Bombs" class="logo">
+    </div>
+    <div class="header-content">
+      <h1 class="titre-site">Color Bombs</h1>
+      <nav class="header-nav">
+        <button class="nav-btn" onclick="location.href='/index.html'">
+          Accueil
+        </button>
+
+        <div id="auth-container"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="jeu-container">
+
+    <!-- choix de l'équipe -->
+    <section id="choix-equipe">
+      <h2 class="page-title">Choisis ton équipe</h2>
+      <button type="button" class="nav-btn equipe-orange" id="btn-orange">
+        Équipe orange
+      </button>
+      <button type="button" class="nav-btn equipe-bleu" id="btn-bleu">
+        Équipe bleue
+      </button>
+      <p id="attente"></p>
+    </section>
+
+    <!-- chrono, scores et grille -->
+    <section id="partie" hidden>
+      <div class="infos-partie">
+        <p>Temps restant : <span id="chrono">1:30</span></p>
+        <p>Orange : <span id="score-orange">0</span></p>
+        <p>Bleu : <span id="score-bleu">0</span></p>
+      </div>
+
+      <!-- grille -->
+      <div id="grille"></div>
+
+      <p class="commandes">
+        Flèches pour se déplacer, Espace pour poser une bombe
+      </p>
+    </section>
+
+    <!-- Après la partie : résultat -->
+    <section id="resultat" hidden>
+      <h2 class="page-title" id="texte-gagnant"></h2>
+      <button type="button" class="nav-btn" onclick="location.href='/jeu.html'">
+        Rejouer
+      </button>
+      <button type="button" class="nav-btn" onclick="location.href='/scores.html'">
+        Voir les scores
+      </button>
+    </section>
+
+  </main>
+
+  <script src="menu.js"></script>
+  <script src="jeu.js"></script>
+</body>
+</html>

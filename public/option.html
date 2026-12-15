@@ -12,10 +12,16 @@
     <div class="header-logo">
       <img src="/logo.svg" alt="Logo Color Bombs" class="logo">
     </div>
-  
     <div class="header-content">
       <h1 class="titre-site">Color Bombs</h1>
-    
+      <nav class="header-nav">
+        <button class="nav-btn" onclick="location.href='/index.html'">
+          Accueil
+        </button>
+
+        <div id="auth-container"></div>
+      </nav>
+    </div>
   </header>
 
   <main class="options-container">
@@ -36,11 +42,6 @@
       <input type="range" id="volume-slider" min="0" max="100" value="80">
       <button type="button" id="mute-btn">Couper le son</button>
     </div>
-
-    <button type="button" class="nav-btn" onclick="location.href='/index.html'" id="btn-back">
-      Retour
-    </button>
-  </main>
 
   <script src="index.js"></script>
   <script src="menu.js"></script>
