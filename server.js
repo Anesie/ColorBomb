@@ -2,11 +2,12 @@
 
 const express       = require('express');
 const session = require("express-session");
->>>>>>> 24c9d6f3926bafdcd49c0627998fbf19f7cc9d3f
+
 // const SQLiteStore   = require('connect-sqlite3')(session);
 const bcrypt        = require('bcrypt');
 const multer        = require('multer');
 const path          = require('path');
+const Truc = require('../game/plateau');
 // const sqlite3       = require('sqlite3').verbose();
 
 const app  = express();
@@ -65,7 +66,7 @@ app.get('/api/user', (req, res) => {
   res.json({ username: req.session.username });
 });
 
-<<<<<<< HEAD
+
 // --- API ---
 /*
 =======
@@ -99,10 +100,6 @@ app.post(
 );
 */
 
-<<<<<<< HEAD
-=======
-
->>>>>>> 24c9d6f3926bafdcd49c0627998fbf19f7cc9d3f
 // --- HTML pages ---
 app.get('/connexion.html',                (req,res) => res.sendFile(path.join(__dirname,'/public/connexion.html')));
 app.get('/board1.html', //requireLogin,
