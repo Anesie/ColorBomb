@@ -1,11 +1,14 @@
 
-const express       = require('express');
-const session = require("express-session");
-// const SQLiteStore   = require('connect-sqlite3')(session);
-const bcrypt        = require('bcrypt');
-const multer        = require('multer');
-const path          = require('path');
-// const sqlite3       = require('sqlite3').verbose();
+import express       from 'express';
+import session       from 'express-session';
+// import connectSqlite3 from 'connect-sqlite3';
+// const SQLiteStore   = connectSqlite3(session);
+import bcrypt        from 'bcrypt';
+import multer        from 'multer';
+import path          from 'node:path';
+// import sqlite3       from 'sqlite3';
+
+const __dirname = import.meta.dirname;
 
 const app  = express();
 const PORT = 8080;
