@@ -35,7 +35,7 @@ const upload = multer({ dest: path.join(__dirname, 'public/uploads') });
 function requireLogin(req, res, next) {
   console.log('↳ requireLogin pour :', req.path, '— userId =', req.session.userId);
   if (!req.session.userId) {
-    if (req.path.startsWith('/api/')) {
+    if (req.originalUrl.startsWith('/api/')) {
       return res.status(401).json({ error: 'Connexion requise' });
     }
     return res.redirect('/connexion.html');

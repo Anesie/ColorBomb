@@ -34,7 +34,7 @@ Network Access.
 ## Lancement
 
 ```
-node main.js
+node server.js
 ```
 
 Le serveur est disponible sur http://localhost:8080
