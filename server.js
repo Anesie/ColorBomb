@@ -83,6 +83,8 @@ app.use(pageRouter(requireLogin));
 app.get('/option',      //requireLogin,
         (req,res) => res.redirect('/option.html'));
 
+// Logique du jeu (game/) chargée aussi par le navigateur pour le mode local (jeu.js)
+app.use('/game', express.static(path.join(__dirname, 'game')));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'public/uploads')));
 

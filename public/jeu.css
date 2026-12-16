@@ -1,0 +1,197 @@
+/* =========================================================
+   jeu.css — page de jeu (jeu.html)
+   Utilise les variables et classes de shared.css
+   (.board, .tile, .entity, .bomb, .explosion, .bonus…)
+   ========================================================= */
+
+:root {
+  /* Couleurs des équipes */
+  --orange:       #f08a24;
+  --orange-fonce: #a24a14;   /* fond bouton : texte --blanc à 5.4:1 */
+  --orange-sol:   #e98a3a;
+  --orange-sol-2: #df7f2e;
+  --bleu:         #7fb2ff;   /* texte bleu sur fond sombre */
+  --bleu-fonce:   #2a56b0;   /* fond bouton : texte --blanc à 6.2:1 */
+  --bleu-sol:     #4f8de0;
+  --bleu-sol-2:   #4682d6;
+}
+
+/* Les sections masquées avec l'attribut hidden restent masquées */
+[hidden] { display: none !important; }
+
+
+/* ---------- Mise en page ---------- */
+.jeu-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+#choix-equipe,
+#partie,
+#resultat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+#choix-equipe .nav-btn { min-width: 280px; }
+
+.equipe-orange { background: var(--orange-fonce); }
+.equipe-bleu   { background: var(--bleu-fonce); }
+.equipe-orange:hover { background: var(--orange); color: var(--vert-nuit); }
+.equipe-bleu:hover   { background: var(--bleu);   color: var(--vert-nuit); }
+
+#attente { color: var(--jaune); }
+
+
+/* ---------- Bandeau chrono + scores ---------- */
+.infos-partie {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-m);
+  width: calc(var(--cols) * var(--tile));
+  max-width: 100%;
+  padding: var(--space-s) var(--space-m);
+  background: var(--vert-fonce);
+  border: var(--px) solid var(--brun-fonce);
+}
+
+#chrono       { color: var(--jaune); }
+#score-orange { color: var(--orange); }
+#score-bleu   { color: var(--bleu); }
+
+.commandes {
+  max-width: calc(var(--cols) * var(--tile));
+  font-size: var(--fs-s);
+  line-height: 2;
+  text-align: center;
+}
+
+
+/* ---------- Cases ---------- */
+#grille .tile { position: relative; }
+
+/* Mur incassable : pierre avec relief pixel */
+#grille .tile.pillar {
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #3c3c36,
+    inset var(--px) var(--px) 0 #7a7a70;
+}
+
+/* Mur cassable : caisse en bois */
+#grille .tile.block {
+  background:
+    linear-gradient(var(--brun-fonce), var(--brun-fonce)) center / 100% var(--px) no-repeat,
+    var(--bloc);
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--brun-fonce),
+    inset var(--px) var(--px) 0 #a8743d;
+}
+
+/* Cases coloriées par les explosions (en damier, comme l'herbe) */
+#grille .tile.couleur-orange { background: var(--orange-sol); }
+#grille .tile.couleur-orange:nth-child(even) { background: var(--orange-sol-2); }
+#grille .tile.couleur-bleu   { background: var(--bleu-sol); }
+#grille .tile.couleur-bleu:nth-child(even)   { background: var(--bleu-sol-2); }
+
+/* Bases des équipes : rayures */
+#grille .tile.base-orange {
+  background: repeating-linear-gradient(45deg, var(--orange-fonce) 0 6px, var(--orange) 6px 12px);
+}
+#grille .tile.base-bleu {
+  background: repeating-linear-gradient(45deg, var(--bleu-fonce) 0 6px, var(--bleu-sol) 6px 12px);
+}
+
+/* Bonus posé sur une case */
+.bonus {
+  position: absolute;
+  inset: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--tile) * 0.3);
+  color: var(--jaune);
+  background: var(--vert-nuit);
+  border: 3px solid var(--jaune);
+  box-shadow: 3px 3px 0 var(--brun-fonce);
+  animation: bomb-pulse 0.8s steps(2) infinite alternate;
+}
+
+
+/* ---------- Joueurs, bombes, explosions ---------- */
+
+/* Calque posé sur la grille (hors du flux de la grille CSS) */
+.entities {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.entities .entity {
+  left: calc(var(--x) * var(--tile));
+  top:  calc(var(--y) * var(--tile));
+}
+
+.player {
+  z-index: 3;
+  background: center bottom / contain no-repeat;
+  transition: left 0.12s linear, top 0.12s linear;
+}
+
+.player.bleu          { background-image: url('/sprites/joueur/joueur-bleu-debout.svg'); }
+.player.bleu.marche   { background-image: url('/sprites/joueur/joueur-bleu-marche.svg'); }
+.player.orange        { background-image: url('/sprites/joueur/joueur-orange-debout.svg'); }
+.player.orange.marche { background-image: url('/sprites/joueur/joueur-orange-marche.svg'); }
+
+.player.gauche     { transform: scaleX(-1); }
+.player.invincible { animation: blink 0.3s steps(1) infinite; }
+
+/* Petit repère jaune au-dessus de son propre joueur */
+.player.moi::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--jaune);
+  box-shadow: 0 2px 0 var(--brun-fonce);
+}
+
+.bomb { z-index: 2; }
+.bomb.orange { --couleur-bombe: var(--orange); }
+.bomb.bleu   { --couleur-bombe: var(--bleu); }
+
+/* Corps de la bombe */
+.bomb::before {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  background: #1d1d1d;
+  border-radius: 50%;
+  box-shadow: inset -3px -3px 0 #000, 0 0 0 3px var(--couleur-bombe);
+}
+
+/* Étincelle de la mèche */
+.bomb::after {
+  content: '';
+  position: absolute;
+  top: 12%;
+  right: 22%;
+  width: 16%;
+  height: 16%;
+  background: var(--jaune);
+  animation: blink 0.3s steps(1) infinite;
+}
+
+.explosion { z-index: 4; }
+
+
+/* ---------- Résultat ---------- */
+.gagnant-orange { color: var(--orange); }
+.gagnant-bleu   { color: var(--bleu); }
+#resultat .page-title { margin-bottom: 0; }
