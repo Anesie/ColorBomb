@@ -1,1 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Bombs - Scores</title>
+  <link rel="stylesheet" href="/shared.css">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+</head>
+<body>
 
+  <header>
+    <div class="header-logo">
+      <img src="/logo.svg" alt="Logo Color Bombs" class="logo">
+    </div>
+    <div class="header-content">
+      <h1 class="titre-site">Color Bombs</h1>
+      <nav class="header-nav">
+        <button class="nav-btn" onclick="location.href='/index.html'">
+          Accueil
+        </button>
+
+        <div id="auth-container"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="scores-container">
+    <h2 class="page-title">Meilleures parties</h2>
+
+    <!-- Les 3 meilleures parties (score = nombre de cases coloriées) -->
+    <table class="scores-table">
+      <thead>
+        <tr>
+          <th>Rang</th>
+          <th>Équipe gagnante</th>
+          <th>Cases orange</th>
+          <th>Cases bleues</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <!-- Ces lignes seront remplies avec les données de la BDD (voir scores.js) -->
+      <tbody id="scores-body">
+        <tr>
+          <td>1</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+          <td>-</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p id="scores-vide" class="form-error"></p>
+  </main>
+
+  <script src="menu.js"></script>
+  <script src="scores.js"></script>
+</body>
+</html>
