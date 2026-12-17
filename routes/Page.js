@@ -1,21 +1,21 @@
-const express    = require('express');
-const router     = express.Router();
-const { serveHTML } = require('../lib/espaces-html');
+import express from 'express';
+import path    from 'node:path';
 
-module.exports = (requireLogin) => {
+const PUBLIC_DIR = path.join(import.meta.dirname, '../public');
+
+const sendPage = (file) => (req, res) => res.sendFile(path.join(PUBLIC_DIR, file));
+
+export default function pageRouter(requireLogin) {
+  const router = express.Router();
 
   // Pages pas besoin d'être connecté
-  router.get('/',               (req, res) => serveHTML(res, '../public', 'index.html'));
-  router.get('/option.html',    (req, res) => serveHTML(res, '../public', 'option.html'));
-  router.get('/connexion.html', (req, res) => serveHTML(res, '../public', 'connexion.html'));
+  router.get('/',               sendPage('index.html'));
+  router.get('/option.html',    sendPage('option.html'));
+  router.get('/connexion.html', sendPage('connexion.html'));
 
   // Pages où il faut être connecté
-  router.get('/score.html', requireLogin, (req, res) =>
-    serveHTML(res, '../public', 'score.html')
-  );
-  router.get('/play.html', requireLogin, (req, res) =>
-    serveHTML(res, '../public', 'play.html')
-  );
+  router.get('/scores.html', requireLogin, sendPage('scores.html'));
+  router.get('/jeu.html',   requireLogin, sendPage('jeu.html'));
 
   return router;
-};
+}

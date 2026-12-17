@@ -1,60 +1,65 @@
-const express = require('express');
-const router  = express.Router();
+import express  from 'express';
+import mongoose from 'mongoose';
+import { User } from '../models/Users.js';
 
-module.exports = (db, hashPassword, comparePassword) => {
+const router = express.Router();
 
-  // Connexion ou inscription (selon la case "register")
-  router.post('/login', express.urlencoded({ extended: true }), async (req, res) => {
-    const { username, password, register } = req.body;
+function openSession(req, user) {
+  req.session.userId   = user._id.toString();
+  req.session.username = user.username;
+}
 
-    db.get('SELECT * FROM users WHERE username = ?', [username], async (err, user) => {
-      if (err) return res.status(500).json({ error: 'Erreur base' });
+// Connexion ou inscription (selon la case "register")
+router.post('/login', async (req, res) => {
+  const { username, password, register } = req.body ?? {};
 
-      // Inscription
-      if (register === 'on') {
-        if (user) return res.status(409).json({ error: 'Identifiant déjà utilisé' });
-        const hash = await hashPassword(password);
-        db.run(
-          'INSERT INTO users (username, password_hash) VALUES (?, ?)',
-          [username, hash],
-          function(err) {
-            if (err) return res.status(500).json({ error: 'Impossible de créer le joueur' });
-            req.session.userId   = this.lastID;
-            req.session.username = username;
-            return res.json({ username });
-          }
-        );
-        return;
-      }
+  if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
+    return res.status(400).json({ error: 'Identifiant et mot de passe requis' });
+  }
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ error: 'Base de données indisponible' });
+  }
 
-      // Connexion
-      if (!user) {
-        return res.status(401).json({ error: 'Identifiant inconnu' });
-      }
-      const ok = await comparePassword(password, user.password_hash);
-      if (!ok) {
-        return res.status(401).json({ error: 'Mot de passe incorrect' });
-      }
-      req.session.userId   = user.id;
-      req.session.username = user.username;
-      res.json({ username: user.username });
-    });
+  try {
+    // Inscription
+    if (register === 'on' || register === true) {
+      const user = await User.register(username.trim(), password);
+      openSession(req, user);
+      return res.status(201).json({ username: user.username });
+    }
+
+    // Connexion
+    const user = await User.login(username.trim(), password);
+    if (!user) {
+      return res.status(401).json({ error: 'Identifiant ou mot de passe incorrect' });
+    }
+    openSession(req, user);
+    res.json({ username: user.username });
+  } catch (err) {
+    if (err.message === "Ce nom d'utilisateur existe déjà") {
+      return res.status(409).json({ error: err.message });
+    }
+    if (err.name === 'ValidationError' || err.message.startsWith('Le mot de passe')) {
+      return res.status(400).json({ error: err.message });
+    }
+    console.error('Erreur /api/login :', err);
+    res.status(500).json({ error: 'Erreur serveur' });
+  }
+});
+
+// Déconnexion
+router.post('/logout', (req, res) => {
+  req.session.destroy(err => {
+    if (err) return res.status(500).json({ error: 'Impossible de se déconnecter' });
+    res.clearCookie('connect.sid');
+    res.json({ loggedOut: true });
   });
+});
 
-  // Déconnexion
-  router.post('/logout', (req, res) => {
-    req.session.destroy(err => {
-      if (err) return res.status(500).json({ error: 'Impossible de se déconnecter' });
-      res.clearCookie('connect.sid');
-      res.json({ loggedOut: true });
-    });
-  });
+// Joueur connecté
+router.get('/user', (req, res) => {
+  if (!req.session.userId) return res.status(401).json({ error: 'Non connecté' });
+  res.json({ username: req.session.username });
+});
 
-  // Joueur connecté
-  router.get('/user', (req, res) => {
-    if (!req.session.userId) return res.status(401).json({ error: 'Non connecté' });
-    res.json({ username: req.session.username });
-  });
-
-  return router;
-};
+export default router;

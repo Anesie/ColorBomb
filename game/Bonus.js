@@ -1,4 +1,6 @@
-const config = require('./config');
+
+import config from './config.js';
+
 
 // Les 4 types de bonus possibles
 const TYPES_BONUS = ['rayon', 'invincible', 'vitesse', 'bombe'];
@@ -34,4 +36,6 @@ class Bonus {
   }
 }
 
-module.exports = Bonus;
+
+export default Bonus;
+

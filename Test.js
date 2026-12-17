@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*const Plateau = require('./game/Plateau');
 const p = new Plateau(5, 3);
 /*console.log(p.largeur, p.hauteur);
@@ -14,17 +15,28 @@ estDansLaGrille(p.estDansLaGrille(0,0));
 
 
 const config = require('./game/config');
+=======
+// Petit test à lancer avec : node test.js
+// On raccourcit les délais pour ne pas attendre trop longtemps.
+import config from './game/config.js';
+import Partie from './game/partie.js';
+
+>>>>>>> b895a26894dacc9be4f9b22bb51161c68a5402f1
 config.DELAI_EXPLOSION = 300;
 config.DELAI_REAPPARITION = 300;
 config.DELAI_DEPLACEMENT = 0;
 
+<<<<<<< HEAD
 const Partie = require('./game/partie');
 
+=======
+>>>>>>> b895a26894dacc9be4f9b22bb51161c68a5402f1
 const partie = new Partie(1);
 partie.ajouterJoueur(1, 'Alice', 'orange');
 partie.ajouterJoueur(2, 'Bob', 'bleu');
 partie.demarrer();
 
+<<<<<<< HEAD
 console.log('Bombe dans la base ?', partie.poserBombe(1));
 console.log('Aller à droite ?', partie.deplacer(1, 'droite'));
 console.log('Revenir dans la base ?', partie.deplacer(1, 'gauche'));
@@ -34,6 +46,17 @@ console.log('Deuxième bombe ?', partie.poserBombe(1));
 setTimeout(() => {
   const alice = partie.getJoueur(1);
   console.log('Alice vivante après explosion ?', alice.vivant);   
+=======
+console.log('Bombe dans la base ?', partie.poserBombe(1));          // false
+console.log('Aller à droite ?', partie.deplacer(1, 'droite'));       // true
+console.log('Revenir dans la base ?', partie.deplacer(1, 'gauche')); // false
+console.log('Poser une bombe ?', partie.poserBombe(1));              // true
+console.log('Deuxième bombe ?', partie.poserBombe(1));               // false
+
+setTimeout(() => {
+  const alice = partie.getJoueur(1);
+  console.log('Alice vivante après explosion ?', alice.vivant);      // false
+>>>>>>> b895a26894dacc9be4f9b22bb51161c68a5402f1
   console.log('Scores :', partie.calculerScores());
 }, 400);
 

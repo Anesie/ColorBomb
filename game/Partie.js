@@ -1,7 +1,9 @@
-const config = require('./config');
-const { Plateau, CASE } = require('./plateau');
-const Joueur = require('./joueur');
-const Bombe = require('./bombe');
+
+import config from './config.js';
+import { Plateau, CASE } from './plateau.js';
+import Joueur from './joueur.js';
+import Bombe from './bombe.js';
+
 
 // Comment chaque direction change la position
 const MOUVEMENTS = {
@@ -12,11 +14,19 @@ const MOUVEMENTS = {
 };
 
 class Partie {
+<<<<<<< HEAD
   // Grille avec dimensions impaires
   constructor(niveau = 1, largeur = 13, hauteur = 11) {
     this.plateau = new Plateau(largeur, hauteur);
 
     // Une base par équipe => dans deux coins opposés
+=======
+  // Une grille avec des dimensions impaires marche mieux (ex. 13 x 11)
+  constructor(niveau = 1, largeur = 13, hauteur = 11) {
+    this.plateau = new Plateau(largeur, hauteur);
+
+    // Une base par équipe, dans deux coins opposés
+>>>>>>> b895a26894dacc9be4f9b22bb51161c68a5402f1
     this.plateau.placerBase('orange', 0, 0);
     this.plateau.placerBase('bleu', largeur - 1, hauteur - 1);
     this.plateau.genererNiveau(niveau);
@@ -28,12 +38,14 @@ class Partie {
     this.intervalle = null;
   }
 
-  //Joueurs
+  // ---------- Joueurs ----------
+
 
   ajouterJoueur(id, nom, equipe) {
     const base = this.plateau.bases[equipe];
     if (!base) {
-      return null;
+      return null; // équipe inconnue
+
     }
     const joueur = new Joueur(id, nom, equipe, base.x, base.y);
     this.joueurs.push(joueur);
@@ -44,11 +56,15 @@ class Partie {
     return this.joueurs.find((j) => j.id === id);
   }
 
-  // Début et fin
+
+  // ---------- Début et fin ----------
+
 
   demarrer() {
     this.enCours = true;
     this.finA = Date.now() + config.DUREE_PARTIE;
+
+    // Toutes les 50 ms, on vérifie les bombes, les réapparitions et le chrono
     this.intervalle = setInterval(() => this.mettreAJour(), 50);
   }
 
@@ -64,7 +80,7 @@ class Partie {
     return Math.max(0, this.finA - Date.now());
   }
 
-  // Actions des joueurs
+  // ---------- Actions des joueurs ----------
 
   // direction : 'haut', 'bas', 'gauche' ou 'droite'
   deplacer(idJoueur, direction) {
@@ -123,7 +139,8 @@ class Partie {
     return this.bombes.filter((b) => b.joueur === joueur).length;
   }
 
-  //Ce qui se passe tout seul avec le temps
+
+  // ---------- Ce qui se passe tout seul avec le temps ----------
 
   mettreAJour() {
     if (!this.enCours) {
@@ -176,7 +193,8 @@ class Partie {
     }
   }
 
-  // Résultats 
+  // ---------- Résultats ----------
+>>>>>>> b895a26894dacc9be4f9b22bb51161c68a5402f1
 
   calculerScores() {
     const comptage = this.plateau.compterCouleurs();
@@ -226,4 +244,6 @@ class Partie {
   }
 }
 
-module.exports = Partie;
+
+export default Partie;
+

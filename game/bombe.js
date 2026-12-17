@@ -1,5 +1,5 @@
-const config = require('./config');
-const { CASE } = require('./plateau');
+import config from './config.js';
+import { CASE } from './plateau.js';
 
 // Les 4 directions de l'explosion : haut, bas, gauche, droite
 const DIRECTIONS = [
@@ -51,4 +51,4 @@ class Bombe {
   }
 }
 
-module.exports = Bombe;
+export default Bombe;

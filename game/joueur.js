@@ -1,23 +1,23 @@
-const config = require('./config');
+import config from './config.js';
 
 class Joueur {
   constructor(id, nom, equipe, baseX, baseY) {
     this.id = id;
     this.nom = nom;
-    this.equipe = equipe; // 'orange' ou 'bleu' (couleur des bombes aussi)
+    this.equipe = equipe; // 'orange' ou 'bleu' : c'est aussi la couleur de ses bombes
 
     // Le joueur commence dans la base de son équipe
     this.baseX = baseX;
     this.baseY = baseY;
     this.x = baseX;
     this.y = baseY;
-    this.direction = 'bas';
+    this.direction = 'bas'; // pour que le CSS puisse tourner le sprite
 
     this.vivant = true;
     this.rayon = config.RAYON_DEPART;
     this.nbBombesMax = config.BOMBES_DEPART;
 
-    
+    // Moments (en ms, comme Date.now()) où certains effets se terminent
     this.invincibleJusqua = 0;
     this.rapideJusqua = 0;
     this.reapparitionA = 0;
@@ -36,8 +36,8 @@ class Joueur {
     return this.x === this.baseX && this.y === this.baseY;
   }
 
-  // Le joueur doit attendre un peu entre deux déplacements
-  // Avec le bonus vitesse, il attend 2 fois moins longtemps
+  // Le joueur doit attendre un peu entre deux déplacements.
+  // Avec le bonus vitesse, il attend 2 fois moins longtemps.
   peutSeDeplacer() {
     let delai = config.DELAI_DEPLACEMENT;
     if (this.estRapide()) {
@@ -69,4 +69,4 @@ class Joueur {
   }
 }
 
-module.exports = Joueur;
+export default Joueur;
