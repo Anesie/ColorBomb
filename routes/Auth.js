@@ -1,6 +1,6 @@
 import express  from 'express';
 import mongoose from 'mongoose';
-import { User } from '../models/Users.js';
+import { User } from '../Models/Users.js';
 
 const router = express.Router();
 

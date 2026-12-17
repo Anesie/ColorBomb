@@ -1,7 +1,7 @@
-import config from './config.js';
-import { Plateau, CASE } from './plateau.js';
-import Joueur from './joueur.js';
-import Bombe from './bombe.js';
+import config from './Config.js';
+import { Plateau, CASE } from './Plateau.js';
+import Joueur from './Joueur.js';
+import Bombe from './Bombe.js';
 
 // Comment chaque direction change la position
 const MOUVEMENTS = {

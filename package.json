@@ -71,6 +71,7 @@
     "side-channel-list": "^1.0.1",
     "side-channel-map": "^1.0.1",
     "side-channel-weakmap": "^1.0.2",
+    "socket.io": "^4.8.4",
     "statuses": "^2.0.2",
     "toidentifier": "^1.0.1",
     "type-is": "^2.1.0",
@@ -79,6 +80,7 @@
     "wrappy": "^1.0.2"
   },
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

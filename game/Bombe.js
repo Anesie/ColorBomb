@@ -1,5 +1,5 @@
-import config from './config.js';
-import { CASE } from './plateau.js';
+import config from './Config.js';
+import { CASE } from './Plateau.js';
 
 // Les 4 directions de l'explosion : haut, bas, gauche, droite
 const DIRECTIONS = [
