@@ -15,7 +15,7 @@
     <div class="header-content">
       <h1 class="titre-site">Color Bombs</h1>
       <nav class="header-nav">
-        <button class="nav-btn" onclick="location.href='/index.html'">
+        <button type="button" class="nav-btn" onclick="location.href='/index.html'" id="btn-back">
           Accueil
         </button>
 
@@ -24,9 +24,10 @@
     </div>
   </header>
 
-  <main class="options-container">
-    <h2 id="title-options">Options</h2>
+  <main>
+    <h2 class="page-title" id="title-options">Options</h2>
 
+    <div class="options-container">
     <!-- Choix de la langue -->
     <div class="option-group">
       <label for="lang-select" id="label-lang">Langue :</label>
@@ -40,8 +41,10 @@
     <div class="option-group">
       <label for="volume-slider" id="label-sound">Volume du son :</label>
       <input type="range" id="volume-slider" min="0" max="100" value="80">
-      <button type="button" id="mute-btn">Couper le son</button>
+      <button type="button" class="nav-btn" id="mute-btn">Couper le son</button>
     </div>
+    </div>
+  </main>
 
   <script src="index.js"></script>
   <script src="menu.js"></script>
