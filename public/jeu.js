@@ -295,4 +295,31 @@ function afficherResultat() {
   $('texte-gagnant').className = 'page-title gagnant-' + gagnant;
   ecranResultat.hidden = false;
   touchesEnfoncees.clear();
+    enregistrerResultat(gagnant, scores);
+    
+    // Envoie le résultat au serveur pour l'enregistrer dans les stats du joueur
+    async function enregistrerResultat(gagnant, scores) {
+      const monEquipe = partie.getJoueur(1).equipe;
+
+      let resultat = 'defaite';
+      if (gagnant === 'egalite') resultat = 'egalite';
+      if (gagnant === monEquipe) resultat = 'victoire';
+
+      // Message affiché sous le résultat
+      const message = document.createElement('p');
+      $('texte-gagnant').after(message);
+
+      try {
+        const res = await fetch('/api/me/result', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ resultat: resultat, score: scores[monEquipe] }),
+        });
+        message.textContent = res.ok
+          ? `Score enregistré : ${scores[monEquipe]} cases`
+          : "Le score n'a pas pu être enregistré.";
+      } catch {
+        message.textContent = "Le score n'a pas pu être enregistré (erreur réseau).";
+      }
+    }
 }
