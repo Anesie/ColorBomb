@@ -6,7 +6,7 @@ import session       from 'express-session';
 import multer        from 'multer';
 import path          from 'node:path';
 // import sqlite3       from 'sqlite3';
-import { connectDB } from './db/connect.js';
+import { connectDB, disconnectDB } from './db/connect.js';
 import authRouter    from './routes/Auth.js';
 import pageRouter from './routes/Page.js';
 import dataRouter from './routes/Data.js';
@@ -102,6 +102,13 @@ app.listen(PORT, err => {
   }
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.on(signal, async () => {
+    await disconnectDB();
+    process.exit(0);
+  });
+}
 
 /*
 // Import the HTTP module. The node: prefix is used to import
