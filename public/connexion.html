@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Connexion</title>
+  <title data-i18n="titre_connexion">Connexion</title>
   <link rel="stylesheet" href="/shared.css">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
 </head>
@@ -14,7 +14,7 @@
         <div class="header-content">
           <h1 class="titre-site">Color Bombs</h1>
           <nav class="header-nav">
-            <button class="nav-btn" onclick="location.href='/index.html'">
+            <button class="nav-btn" onclick="location.href='/index.html'" data-i18n="accueil">
               Accueil
             </button>
       
@@ -24,27 +24,28 @@
       </header>
 
   <main>
-    <h2 class="page-title">Connexion</h2>
+    <h2 class="page-title" data-i18n="connexion">Connexion</h2>
     <form id="login-form">
       <div class="form-group">
-        <label for="username">Identifiant :</label>
+        <label for="username" data-i18n="identifiant">Identifiant :</label>
         <input type="text" id="username" name="username" required>
       </div>
       <div class="form-group">
-        <label for="password">Mot de passe :</label>
+        <label for="password" data-i18n="mot_de_passe">Mot de passe :</label>
         <input type="password" id="password" name="password" required>
       </div>
       <div class="form-group">
         <label>
           <input type="checkbox" name="register">
-          Créer un nouveau compte
+          <span data-i18n="creer_compte">Créer un nouveau compte</span>
         </label>
       </div>
       <div id="login-error" class="form-error"></div>
-      <button type="submit" class="nav-btn">Valider</button>
+      <button type="submit" class="nav-btn" data-i18n="valider">Valider</button>
     </form>
   </main>
 
+  <script src="langue.js"></script>
   <script src="menu.js"></script>
   <script src="connexion.js"></script>
 </body>
