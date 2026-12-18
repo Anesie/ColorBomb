@@ -56,7 +56,8 @@ function requireLogin(req, res, next) {
     if (req.originalUrl.startsWith('/api/')) {
       return res.status(401).json({ error: 'Connexion requise' });
     }
-    return res.redirect('/connexion.html');
+
+      return res.redirect('/connexion.html?retour=' + encodeURIComponent(req.originalUrl));
   }
   next();
 }

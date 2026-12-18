@@ -24,7 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
             errorDiv.textContent = traduireErreurServeur(err.error);
           });
         }
-          window.location.href = '/jeu.html';
+          const retour = new URLSearchParams(location.search).get('retour');
+          const pageValide = retour && retour.startsWith('/') && !retour.startsWith('//');
+          window.location.href = pageValide ? retour : '/jeu.html';
       })
       .catch(() => {
         errorDiv.textContent = t('erreur_reseau');
