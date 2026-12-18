@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-export const TEAMS = ["red", "blue", "green", "yellow"];
+export const TEAMS = ["orange", "bleu"];
 
 const playerResultSchema = new mongoose.Schema(
     {

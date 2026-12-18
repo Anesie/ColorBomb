@@ -38,6 +38,9 @@
         Équipe bleue
       </button>
       <p id="attente"></p>
+      <button type="button" class="nav-btn" id="btn-annuler" hidden>
+        Annuler la recherche
+      </button>
     </section>
 
     <!-- chrono, scores et grille -->
@@ -69,9 +72,10 @@
 
   </main>
 
+  <script src="/socket.io/socket.io.js"></script>
   <script src="langue.js"></script>
   <script src="son.js"></script>
   <script src="menu.js"></script>
-  <script type="module" src="jeu.js"></script>
+  <script src="jeu.js"></script>
 </body>
 </html>

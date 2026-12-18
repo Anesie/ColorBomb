@@ -1,6 +1,6 @@
 import express from 'express';
-import { User } from '../models/Users.js';
-import { Game } from '../models/Game.js';
+import { User } from '../Models/Users.js';
+import { Game } from '../Models/Game.js';
 
 export default function dataRouter(requireLogin) {
   const router = express.Router();
@@ -88,42 +88,6 @@ export default function dataRouter(requireLogin) {
     }
   });
     
-    // Enregistre le résultat d'une partie dans les stats du joueur connecté.
-    router.post('/me/result', requireLogin, async (req, res) => {
-      const { resultat, score } = req.body ?? {};
-      const champs = {
-        victoire: 'stats.wins',
-        defaite: 'stats.loses',
-        egalite: 'stats.draws',
-      };
-
-      if (!champs[resultat] || typeof score !== 'number' || score < 0) {
-        return res.status(400).json({ error: 'Résultat invalide' });
-      }
-
-      try {
-        const user = await User.findByIdAndUpdate(
-          req.session.userId,
-          {
-            $inc: {
-              'stats.gamesPlayed': 1,
-              [champs[resultat]]: 1,
-              'stats.totalScore': score,
-            },
-          },
-          { returnDocument: 'after' }
-        ).select('username stats');
-
-        if (!user) {
-          return res.status(404).json({ error: 'Utilisateur introuvable' });
-        }
-        res.json(user);
-      } catch (err) {
-        console.error('Erreur POST /api/me/result :', err);
-        res.status(500).json({ error: 'Erreur serveur' });
-      }
-    });
-
   router.get('/me/games', requireLogin, async (req, res) => {
     try {
       const games = await Game.find({ 'players.user': req.session.userId })

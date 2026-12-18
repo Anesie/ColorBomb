@@ -1,4 +1,4 @@
-import config from './config.js';
+import config from './Config.js';
 
 // Les 4 types de bonus possibles
 const TYPES_BONUS = ['rayon', 'invincible', 'vitesse', 'bombe'];

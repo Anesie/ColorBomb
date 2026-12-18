@@ -38,6 +38,7 @@
 }
 
 #choix-equipe .nav-btn { min-width: 280px; }
+#choix-equipe .nav-btn:disabled { opacity: 0.6; cursor: wait; }
 
 .equipe-orange { background: var(--orange-fonce); }
 .equipe-bleu   { background: var(--bleu-fonce); }

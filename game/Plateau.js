@@ -1,4 +1,4 @@
-import Bonus from './bonus.js';
+import Bonus from './Bonus.js';
 
 // Les types de case possibles
 const CASE = {
