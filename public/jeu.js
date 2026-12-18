@@ -3,7 +3,8 @@
 
 const socket = io();
 
-const TOUCHES_DEFAUT = { up: 'z', down: 's', left: 'q', right: 'd', bomb: ' ' };
+// Tous les joueurs jouent avec les flèches + Espace
+const TOUCHES_DEFAUT = { up: 'arrowup', down: 'arrowdown', left: 'arrowleft', right: 'arrowright', bomb: ' ' };
 const DIRECTIONS = { up: 'haut', down: 'bas', left: 'gauche', right: 'droite' };
 
 // Icônes des 4 bonus de game/Bonus.js
@@ -79,7 +80,7 @@ socket.on('game:started', ({ joueurId, equipe }) => {
   ecranChoix.hidden = true;
   ecranPartie.hidden = false;
   $('btn-annuler').hidden = true;
-  afficherCommandes(equipe, touches);
+  //afficherCommandes(equipe, touches);
 });
 
 socket.on('game:state', (etat) => {
@@ -113,7 +114,7 @@ async function rejoindreFile(equipe) {
   $('btn-bleu').disabled = true;
   $('attente').textContent = 'Connexion à la partie…';
   document.activeElement?.blur();
-  touches = await chargerTouches();
+    touches = { ...TOUCHES_DEFAUT }; 
   socket.emit('game:join', { equipe });
 }
 
@@ -294,7 +295,7 @@ function formaterTemps(ms) {
   return `${Math.floor(secondes / 60)}:${String(secondes % 60).padStart(2, '0')}`;
 }
 
-function nomTouche(touche) {
+/*function nomTouche(touche) {
   const noms = {
     ' ': t('touche_espace'),
     enter: t('touche_entree'),
@@ -304,14 +305,14 @@ function nomTouche(touche) {
     arrowright: '→',
   };
   return noms[touche] ?? touche.toUpperCase();
-}
+}*/
 
-function afficherCommandes(equipe, touchesJoueur) {
+/*function afficherCommandes(equipe, touchesJoueur) {
   const decrire = (configuration) =>
     `${nomTouche(configuration.up)} ${nomTouche(configuration.left)} ${nomTouche(configuration.down)} ${nomTouche(configuration.right)}`;
   document.querySelector('.commandes').textContent =
     `Tu joues en ${equipe} : ${decrire(touchesJoueur)} + ${nomTouche(touchesJoueur.bomb)} pour poser une bombe.`;
-}
+}*/
 
 function afficherResultat(gagnant, scores) {
   partieEnCours = false;
