@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Color Bombs - Options</title>
+  <title data-i18n="titre_options">Color Bombs - Options</title>
   <link rel="stylesheet" href="/shared.css">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
 </head>
@@ -15,7 +15,7 @@
     <div class="header-content">
       <h1 class="titre-site">Color Bombs</h1>
       <nav class="header-nav">
-        <button type="button" class="nav-btn" onclick="location.href='/index.html'" id="btn-back">
+        <button type="button" class="nav-btn" onclick="location.href='/index.html'" id="btn-back" data-i18n="accueil">
           Accueil
         </button>
 
@@ -25,12 +25,12 @@
   </header>
 
   <main>
-    <h2 class="page-title" id="title-options">Options</h2>
+    <h2 class="page-title" id="title-options" data-i18n="titre_page_options">Options</h2>
 
     <div class="options-container">
     <!-- Choix de la langue -->
     <div class="option-group">
-      <label for="lang-select" id="label-lang">Langue :</label>
+      <label for="lang-select" id="label-lang" data-i18n="langue">Langue :</label>
       <select id="lang-select">
         <option value="fr">Français</option>
         <option value="en">English</option>
@@ -39,14 +39,15 @@
 
     <!-- Réglage du son -->
     <div class="option-group">
-      <label for="volume-slider" id="label-sound">Volume du son :</label>
+      <label for="volume-slider" id="label-sound" data-i18n="volume">Volume du son :</label>
       <input type="range" id="volume-slider" min="0" max="100" value="80">
       <button type="button" class="nav-btn" id="mute-btn">Couper le son</button>
     </div>
     </div>
   </main>
 
-  <script src="index.js"></script>
+  <script src="langue.js"></script>
+  <script src="son.js"></script>
   <script src="menu.js"></script>
   <script src="option.js"></script>
 </body>

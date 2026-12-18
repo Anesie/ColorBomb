@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>Color Bombs</title>
   <link rel="stylesheet" href="/shared.css">
+  <link rel="stylesheet" href="/accueil.css">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
 </head>
 <body>
@@ -16,14 +17,14 @@
     <div class="header-content">
       <h1 class="titre-site">Color Bombs</h1>
       <nav class="header-nav">
-          <button class="nav-btn" onclick="location.href='/jeu.html'">
+          <button class="nav-btn" onclick="location.href='/jeu.html'" data-i18n="jouer">
           PLAY
         </button>
-        <button class="nav-btn" onclick="location.href='/option.html'">
+        <button class="nav-btn" onclick="location.href='/option.html'" data-i18n="options">
           OPTIONS
         </button>
-        
-        <button class="nav-btn" onclick="location.href='/scores.html'">
+
+        <button class="nav-btn" onclick="location.href='/scores.html'" data-i18n="scores">
           SCORES
         </button>
    
@@ -32,6 +33,41 @@
     </div>
   </header>
 
+  <!-- petite scène animée : 2 joueurs qui sautillent autour d'une bombe -->
+  <main class="accueil">
+    <div class="board mini-board" role="img" data-i18n-aria="apercu_jeu"
+         aria-label="Aperçu du jeu : un joueur orange et un joueur bleu sautillent autour d'une bombe">
+      <!-- herbe partout, sauf 2 traces orange (ligne 3 à gauche + colonne 3)
+           et 2 traces bleues (ligne 3 à droite + colonne 7) -->
+      <!-- ligne 1 -->
+      <div class="tile floor"></div><div class="tile floor"></div><div class="tile orange"></div>
+      <div class="tile block"></div><div class="tile floor"></div><div class="tile block"></div>
+      <div class="tile bleu"></div><div class="tile floor"></div><div class="tile floor"></div>
+      <!-- ligne 2 -->
+      <div class="tile floor"></div><div class="tile pillar"></div><div class="tile orange"></div>
+      <div class="tile pillar"></div><div class="tile floor"></div><div class="tile pillar"></div>
+      <div class="tile bleu"></div><div class="tile pillar"></div><div class="tile floor"></div>
+      <!-- ligne 3 -->
+      <div class="tile orange"></div><div class="tile orange"></div><div class="tile orange"></div>
+      <div class="tile orange"></div><div class="tile floor"></div><div class="tile bleu"></div>
+      <div class="tile bleu"></div><div class="tile bleu"></div><div class="tile bleu"></div>
+      <!-- ligne 4 -->
+      <div class="tile floor"></div><div class="tile pillar"></div><div class="tile orange"></div>
+      <div class="tile pillar"></div><div class="tile floor"></div><div class="tile pillar"></div>
+      <div class="tile bleu"></div><div class="tile pillar"></div><div class="tile floor"></div>
+      <!-- ligne 5 -->
+      <div class="tile floor"></div><div class="tile floor"></div><div class="tile orange"></div>
+      <div class="tile block"></div><div class="tile floor"></div><div class="tile block"></div>
+      <div class="tile bleu"></div><div class="tile floor"></div><div class="tile floor"></div>
+
+      <!-- les 2 joueurs sautillent sur place, de part et d'autre de la bombe -->
+      <div class="entity mini-perso orange" style="--x: 3; --y: 2"></div>
+      <div class="entity bomb" style="--x: 4; --y: 2"></div>
+      <div class="entity mini-perso bleu" style="--x: 5; --y: 2"></div>
+    </div>
+  </main>
+
+  <script src="langue.js"></script>
   <script src="index.js"></script>
   <script src="menu.js"></script>
 </body>

@@ -5,11 +5,14 @@ const socket = io();
 
 const TOUCHES_DEFAUT = { up: 'z', down: 's', left: 'q', right: 'd', bomb: ' ' };
 const DIRECTIONS = { up: 'haut', down: 'bas', left: 'gauche', right: 'droite' };
+
+// Icônes des 4 bonus de game/Bonus.js
+// (t() vient de langue.js, chargé avant ce fichier)
 const BONUS = {
-  rayon: { icone: '+', nom: 'Rayon +1' },
-  bombe: { icone: 'B', nom: 'Bombe +1' },
-  vitesse: { icone: '»', nom: 'Vitesse' },
-  invincible: { icone: '★', nom: 'Invincible' },
+  rayon:      { icone: '+', nom: t('bonus_rayon') },
+  bombe:      { icone: 'B', nom: t('bonus_bombe') },
+  vitesse:    { icone: '»', nom: t('bonus_vitesse') },
+  invincible: { icone: '★', nom: t('bonus_invincible') },
 };
 const CLASSE_CASE = { vide: 'floor', mur: 'pillar', mur_cassable: 'block', base: 'base' };
 
@@ -293,8 +296,8 @@ function formaterTemps(ms) {
 
 function nomTouche(touche) {
   const noms = {
-    ' ': 'Espace',
-    enter: 'Entrée',
+    ' ': t('touche_espace'),
+    enter: t('touche_entree'),
     arrowup: '↑',
     arrowdown: '↓',
     arrowleft: '←',
@@ -315,8 +318,8 @@ function afficherResultat(gagnant, scores) {
   viderTouches();
   ecranPartie.hidden = true;
   ecranResultat.hidden = false;
-  const detail = `${scores.orange} case(s) orange contre ${scores.bleu} case(s) bleue(s)`;
+  const detail = t('detail_scores', { orange: scores.orange, bleu: scores.bleu });
   $('texte-gagnant').textContent =
-    gagnant === 'egalite' ? `Égalité ! ${detail}` : `L’équipe ${gagnant} gagne ! ${detail}`;
+    gagnant === 'egalite' ? t('egalite', { detail }) : t('gagne_' + gagnant, { detail });
   $('texte-gagnant').className = 'page-title gagnant-' + gagnant;
 }

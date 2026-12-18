@@ -96,7 +96,7 @@ httpServer.on('error', async (err) => {
 });
 
 httpServer.listen(PORT, () => {
-  console.log(`Serveur démarré sur le port ${PORT}`);
+  console.log(`Serveur démarré sur le port http://localhost:8080`);
 });
 
 for (const signal of ['SIGINT', 'SIGTERM']) {

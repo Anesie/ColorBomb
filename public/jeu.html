@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Color Bombs - Partie</title>
+  <title data-i18n="titre_partie">Color Bombs - Partie</title>
   <link rel="stylesheet" href="/shared.css">
   <link rel="stylesheet" href="/jeu.css">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
@@ -17,7 +17,7 @@
     <div class="header-content">
       <h1 class="titre-site">Color Bombs</h1>
       <nav class="header-nav">
-        <button class="nav-btn" onclick="location.href='/index.html'">
+        <button class="nav-btn" onclick="location.href='/index.html'" data-i18n="accueil">
           Accueil
         </button>
 
@@ -30,11 +30,11 @@
 
     <!-- choix de l'équipe -->
     <section id="choix-equipe">
-      <h2 class="page-title">Choisis ton équipe</h2>
-      <button type="button" class="nav-btn equipe-orange" id="btn-orange">
+      <h2 class="page-title" data-i18n="choisis_equipe">Choisis ton équipe</h2>
+      <button type="button" class="nav-btn equipe-orange" id="btn-orange" data-i18n="equipe_orange">
         Équipe orange
       </button>
-      <button type="button" class="nav-btn equipe-bleu" id="btn-bleu">
+      <button type="button" class="nav-btn equipe-bleu" id="btn-bleu" data-i18n="equipe_bleu">
         Équipe bleue
       </button>
       <p id="attente"></p>
@@ -46,15 +46,15 @@
     <!-- chrono, scores et grille -->
     <section id="partie" hidden>
       <div class="infos-partie">
-        <p>Temps restant : <span id="chrono">1:30</span></p>
-        <p>Orange : <span id="score-orange">0</span></p>
-        <p>Bleu : <span id="score-bleu">0</span></p>
+        <p><span data-i18n="temps_restant">Temps restant :</span> <span id="chrono">1:30</span></p>
+        <p><span data-i18n="score_orange">Orange :</span> <span id="score-orange">0</span></p>
+        <p><span data-i18n="score_bleu">Bleu :</span> <span id="score-bleu">0</span></p>
       </div>
 
       <!-- grille -->
       <div id="grille"></div>
 
-      <p class="commandes">
+      <p class="commandes" data-i18n="commandes_defaut">
         Flèches pour se déplacer, Espace pour poser une bombe
       </p>
     </section>
@@ -62,18 +62,20 @@
     <!-- Après la partie : résultat -->
     <section id="resultat" hidden>
       <h2 class="page-title" id="texte-gagnant"></h2>
-      <button type="button" class="nav-btn" onclick="location.href='/jeu.html'">
+      <button type="button" class="nav-btn" onclick="location.href='/jeu.html'" data-i18n="rejouer">
         Rejouer
       </button>
-      <button type="button" class="nav-btn" onclick="location.href='/scores.html'">
+      <button type="button" class="nav-btn" onclick="location.href='/scores.html'" data-i18n="voir_scores">
         Voir les scores
       </button>
     </section>
 
   </main>
 
-  <script src="menu.js"></script>
   <script src="/socket.io/socket.io.js"></script>
-  <script type="module" src="jeu.js"></script>
+  <script src="langue.js"></script>
+  <script src="musique.js"></script>
+  <script src="menu.js"></script>
+  <script src="jeu.js"></script>
 </body>
 </html>
