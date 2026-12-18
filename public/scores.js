@@ -12,7 +12,7 @@ fetch('/api/leaderboard?sort=score&limit=3')
     joueurs = joueurs.filter((j) => j.stats.gamesPlayed > 0);
 
     if (joueurs.length === 0) {
-      messageVide.textContent = "Aucune partie jouée pour l'instant.";
+      messageVide.textContent = t('aucune_partie');
       return;
     }
 
@@ -31,5 +31,5 @@ fetch('/api/leaderboard?sort=score&limit=3')
     });
   })
   .catch(() => {
-    messageVide.textContent = 'Impossible de charger les scores.';
+    messageVide.textContent = t('scores_erreur');
   });

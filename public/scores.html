@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Color Bombs - Scores</title>
+  <title data-i18n="titre_scores">Color Bombs - Scores</title>
   <link rel="stylesheet" href="/shared.css">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
 </head>
@@ -15,7 +15,7 @@
     <div class="header-content">
       <h1 class="titre-site">Color Bombs</h1>
       <nav class="header-nav">
-        <button class="nav-btn" onclick="location.href='/index.html'">
+        <button class="nav-btn" onclick="location.href='/index.html'" data-i18n="accueil">
           Accueil
         </button>
 
@@ -25,17 +25,17 @@
   </header>
 
   <main class="scores-container">
-    <h2 class="page-title">Meilleurs joueurs</h2>
+    <h2 class="page-title" data-i18n="meilleurs_joueurs">Meilleurs joueurs</h2>
 
     <!-- Les 3 meilleures parties (score = nombre de cases coloriées) -->
     <table class="scores-table">
         <thead>
           <tr>
-            <th>Rang</th>
-            <th>Joueur</th>
-            <th>Score total</th>
-            <th>Victoires</th>
-            <th>Parties jouées</th>
+            <th data-i18n="rang">Rang</th>
+            <th data-i18n="joueur">Joueur</th>
+            <th data-i18n="score_total">Score total</th>
+            <th data-i18n="victoires">Victoires</th>
+            <th data-i18n="parties_jouees">Parties jouées</th>
           </tr>
         </thead>
 
@@ -68,6 +68,7 @@
     <p id="scores-vide" class="form-error"></p>
   </main>
 
+  <script src="langue.js"></script>
   <script src="menu.js"></script>
   <script src="scores.js"></script>
 </body>

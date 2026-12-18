@@ -21,13 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
       .then(res => {
         if (!res.ok) {
           return res.json().then(err => {
-            errorDiv.textContent = err.error;
+            errorDiv.textContent = traduireErreurServeur(err.error);
           });
         }
           window.location.href = '/jeu.html';
       })
       .catch(() => {
-        errorDiv.textContent = 'Erreur réseau, veuillez réessayer.';
+        errorDiv.textContent = t('erreur_reseau');
       });
     });
   });

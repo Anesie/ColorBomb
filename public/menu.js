@@ -11,25 +11,33 @@ if (authContainer) {
 // Connecté : son nom + un bouton Déconnexion
 function afficherConnecte(username) {
   const nom = document.createElement('span');
-  nom.textContent = 'Connecté : ' + username;
+  nom.textContent = t('connecte', { nom: username });
 
   const bouton = document.createElement('button');
   bouton.className = 'nav-btn';
-  bouton.textContent = 'Déconnexion';
+  bouton.textContent = t('deconnexion');
   bouton.addEventListener('click', () => {
     fetch('/api/logout', { method: 'POST' }).then(() => {
       location.href = '/';
     });
   });
 
-  authContainer.append(nom, ' ', bouton);
+  // le nom va à droite du header, le bouton reste dans la barre de navigation
+  nom.className = 'nom-connecte';
+  const header = document.querySelector('header');
+  if (header) {
+    header.append(nom);
+  } else {
+    authContainer.append(nom, ' ');
+  }
+  authContainer.append(bouton);
 }
 
 // Pas connecté : un bouton Connexion
 function afficherDeconnecte() {
   const bouton = document.createElement('button');
   bouton.className = 'nav-btn';
-  bouton.textContent = 'Connexion';
+  bouton.textContent = t('connexion');
   bouton.addEventListener('click', () => {
     location.href = '/connexion.html';
   });

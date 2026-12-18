@@ -15,11 +15,12 @@ const TOUCHES_JOUEUR2 = { up: 'arrowup', down: 'arrowdown', left: 'arrowleft', r
 const DIRECTIONS = { up: 'haut', down: 'bas', left: 'gauche', right: 'droite' };
 
 // Icônes des 4 bonus de game/Bonus.js
+// (t() vient de langue.js, chargé avant ce fichier)
 const BONUS = {
-  rayon:      { icone: '+', nom: 'Rayon +1' },
-  bombe:      { icone: 'B', nom: 'Bombe +1' },
-  vitesse:    { icone: '»', nom: 'Vitesse' },
-  invincible: { icone: '★', nom: 'Invincible' },
+  rayon:      { icone: '+', nom: t('bonus_rayon') },
+  bombe:      { icone: 'B', nom: t('bonus_bombe') },
+  vitesse:    { icone: '»', nom: t('bonus_vitesse') },
+  invincible: { icone: '★', nom: t('bonus_invincible') },
 };
 
 // Type de case (game/Plateau.js) -> classe CSS
@@ -51,7 +52,7 @@ $('btn-bleu').addEventListener('click', () => lancer('bleu'));
 
 // Pseudo du joueur connecté + ses touches enregistrées dans les options
 async function chargerJoueur() {
-  let pseudo = 'Joueur 1';
+  let pseudo = t('joueur1');
   let touches = TOUCHES_DEFAUT;
   try {
     const res = await fetch('/api/user');
@@ -69,7 +70,7 @@ async function chargerJoueur() {
 async function lancer(monEquipe) {
   if (partie) return;
   const autreEquipe = monEquipe === 'orange' ? 'bleu' : 'orange';
-  $('attente').textContent = 'Préparation de la partie…';
+  $('attente').textContent = t('preparation');
   document.activeElement?.blur();
 
   const { pseudo, touches } = await chargerJoueur();
@@ -88,7 +89,7 @@ async function lancer(monEquipe) {
   };
 
   partie.ajouterJoueur(1, pseudo, monEquipe);
-  partie.ajouterJoueur(2, 'Joueur 2', autreEquipe);
+  partie.ajouterJoueur(2, t('joueur2'), autreEquipe);
   joueurs = [
     { id: 1, touches },
     { id: 2, touches: TOUCHES_JOUEUR2 },
@@ -274,24 +275,26 @@ function formaterTemps(ms) {
 }
 
 function nomTouche(touche) {
-  const noms = { ' ': 'Espace', enter: 'Entrée', arrowup: '↑', arrowdown: '↓', arrowleft: '←', arrowright: '→' };
+  const noms = { ' ': t('touche_espace'), enter: t('touche_entree'), arrowup: '↑', arrowdown: '↓', arrowleft: '←', arrowright: '→' };
   return noms[touche] ?? touche.toUpperCase();
 }
 
 function afficherCommandes(pseudo, monEquipe, touches, autreEquipe) {
-  const decrire = (t) =>
-    `${nomTouche(t.up)} ${nomTouche(t.left)} ${nomTouche(t.down)} ${nomTouche(t.right)} + ${nomTouche(t.bomb)}`;
-  document.querySelector('.commandes').textContent =
-    `${pseudo} (${monEquipe}) : ${decrire(touches)} — Joueur 2 (${autreEquipe}) : ${decrire(TOUCHES_JOUEUR2)}`;
+  const decrire = (k) =>
+    `${nomTouche(k.up)} ${nomTouche(k.left)} ${nomTouche(k.down)} ${nomTouche(k.right)} + ${nomTouche(k.bomb)}`;
+  document.querySelector('.commandes').textContent = t('commandes', {
+    p1: pseudo,       e1: t(monEquipe),   k1: decrire(touches),
+    p2: t('joueur2'), e2: t(autreEquipe), k2: decrire(TOUCHES_JOUEUR2),
+  });
 }
 
 function afficherResultat() {
   const scores = partie.calculerScores();
   const gagnant = partie.getGagnant();
-  const detail = `${scores.orange} case(s) orange contre ${scores.bleu} case(s) bleue(s)`;
+  const detail = t('detail_scores', { orange: scores.orange, bleu: scores.bleu });
 
   $('texte-gagnant').textContent =
-    gagnant === 'egalite' ? `Égalité ! ${detail}` : `L'équipe ${gagnant} gagne ! ${detail}`;
+    gagnant === 'egalite' ? t('egalite', { detail }) : t('gagne_' + gagnant, { detail });
   $('texte-gagnant').className = 'page-title gagnant-' + gagnant;
   ecranResultat.hidden = false;
   touchesEnfoncees.clear();
@@ -316,10 +319,10 @@ function afficherResultat() {
           body: JSON.stringify({ resultat: resultat, score: scores[monEquipe] }),
         });
         message.textContent = res.ok
-          ? `Score enregistré : ${scores[monEquipe]} cases`
-          : "Le score n'a pas pu être enregistré.";
+          ? t('score_enregistre', { n: scores[monEquipe] })
+          : t('score_echec');
       } catch {
-        message.textContent = "Le score n'a pas pu être enregistré (erreur réseau).";
+        message.textContent = t('score_echec_reseau');
       }
     }
 }

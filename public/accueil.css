@@ -1,0 +1,91 @@
+/* =========================================================
+   accueil.css — petite scène animée de la page d'accueil
+   Réutilise .board, .tile, .entity et .bomb de shared.css
+   ========================================================= */
+
+.accueil {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;   /* descend un peu le plateau sous le header */
+}
+
+/* Mini plateau 9 x 5 */
+.mini-board {
+  --cols: 9;
+  --rows: 5;
+  --orange-sol:   #e98a3a;
+  --orange-sol-2: #df7f2e;
+  --bleu-sol:     #4f8de0;
+  --bleu-sol-2:   #4682d6;
+  --orange:       #f08a24;
+  --bleu:         #7fb2ff;
+}
+
+/* Relief des murs (même rendu que sur jeu.html) */
+.mini-board .tile.pillar {
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 #3c3c36,
+    inset var(--px) var(--px) 0 #7a7a70;
+}
+
+.mini-board .tile.block {
+  background:
+    linear-gradient(var(--brun-fonce), var(--brun-fonce)) center / 100% var(--px) no-repeat,
+    var(--bloc);
+  box-shadow:
+    inset calc(-1 * var(--px)) calc(-1 * var(--px)) 0 var(--brun-fonce),
+    inset var(--px) var(--px) 0 #a8743d;
+}
+
+/* Cases déjà coloriées par chaque équipe (en damier) */
+.mini-board .tile.orange               { background: var(--orange-sol); }
+.mini-board .tile.orange:nth-child(even) { background: var(--orange-sol-2); }
+.mini-board .tile.bleu                 { background: var(--bleu-sol); }
+.mini-board .tile.bleu:nth-child(even)   { background: var(--bleu-sol-2); }
+
+/* Position d'une entité : --x / --y en nombre de cases */
+.mini-board .entity {
+  left: calc(var(--x) * var(--tile));
+  top:  calc(var(--y) * var(--tile));
+}
+
+/* Personnages : restent sur leur case et font de petits sauts.
+   Sprites "sautille" = copies de "marche" un peu plus lentes (0.8s au lieu de 0.6s),
+   pour ne pas changer la vitesse dans le jeu */
+.mini-perso {
+  z-index: 3;
+  background: center bottom / contain no-repeat;
+}
+
+.mini-perso.orange {
+  background-image: url('/sprites/joueur/joueur-orange-sautille.svg');
+}
+
+/* Le bleu est retourné pour regarder vers la bombe */
+.mini-perso.bleu {
+  background-image: url('/sprites/joueur/joueur-bleu-sautille.svg');
+  transform: scaleX(-1);
+}
+
+/* Bombe au centre (même dessin que sur jeu.html) */
+.mini-board .bomb { z-index: 2; }
+
+.mini-board .bomb::before {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  background: #1d1d1d;
+  border-radius: 50%;
+  box-shadow: inset -3px -3px 0 #000, 0 0 0 3px var(--jaune);
+}
+
+.mini-board .bomb::after {
+  content: '';
+  position: absolute;
+  top: 12%;
+  right: 22%;
+  width: 16%;
+  height: 16%;
+  background: var(--jaune);
+  animation: blink 0.3s steps(1) infinite;
+}

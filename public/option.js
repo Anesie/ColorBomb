@@ -11,6 +11,7 @@ afficherBoutonSon();
 
 langSelect.addEventListener('change', () => {
   localStorage.setItem('lang', langSelect.value);
+  location.reload(); // recharge la page pour l'afficher tout de suite dans la nouvelle langue
 });
 
 slider.addEventListener('input', () => {
@@ -27,5 +28,5 @@ muteBtn.addEventListener('click', () => {
 
 function afficherBoutonSon() {
   const coupe = localStorage.getItem('muted') === 'true';
-  muteBtn.textContent = coupe ? 'Remettre le son' : 'Couper le son';
+  muteBtn.textContent = coupe ? t('remettre_son') : t('couper_son');
 }
