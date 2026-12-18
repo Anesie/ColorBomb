@@ -137,8 +137,7 @@ Une partie se joue à 1 contre 1, chaque joueur avec **son propre compte**.
 Si les joueurs sont connectés au **même réseau** :
 
 1. Sur l'ordinateur qui fait serveur, lancer `npm start`.
-2. Trouver son adresse IP locale. Sur Mac : `ipconfig getifaddr en0` (sinon dans les réglages Wi-Fi).
-   Elle ressemble à `192.168.0.22`.
+2. Trouver son adresse IP locale.
 3. Les autres joueurs ouvrent `http://ADRESSE-IP:8080`, par exemple `http://192.168.0.22:8080`.
 4. Chaque joueur crée un compte sur ce serveur, puis les joueurs choisissent des équipes opposées.
 
