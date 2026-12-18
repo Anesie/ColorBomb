@@ -352,6 +352,73 @@ input[type="checkbox"] {
   margin-top: 5px;   /* espace supplémentaire sous la barre du son */
 }
 
+/* ---------------------------------------------------------
+   7c. PAGE SCORES
+   --------------------------------------------------------- */
+.scores-container {
+  max-width: 760px;
+}
+
+.scores-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--vert-fonce);
+  border: var(--px) solid var(--brun-fonce);
+  box-shadow: var(--px) var(--px) 0 var(--brun-fonce);
+}
+
+.scores-table th,
+.scores-table td {
+  padding: var(--space-m) var(--space-s);
+  text-align: center;
+  border-bottom: 2px solid var(--brun-fonce);
+}
+
+/* En-tête : bandeau bois, texte jaune en petit */
+.scores-table thead th {
+  background: var(--brun);
+  color: var(--jaune);
+  font-size: var(--fs-s);
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+/* Lignes : texte clair, une ligne sur deux un peu plus claire */
+.scores-table tbody td {
+  color: var(--blanc);
+}
+
+.scores-table tbody tr:nth-child(even) {
+  background: #264d20;
+}
+
+.scores-table tbody tr:hover {
+  background: var(--vert);
+}
+
+/* Colonne "Joueur" : alignée à gauche, en jaune */
+.scores-table td:nth-child(2) {
+  text-align: left;
+  color: var(--jaune);
+}
+
+/* Podium : rang en or, argent, bronze et un peu plus grand */
+.scores-table tbody td:first-child {
+  font-size: var(--fs-l);
+}
+.scores-table tbody tr:nth-child(1) td:first-child { color: #ffd700; }
+.scores-table tbody tr:nth-child(2) td:first-child { color: #d9d9d9; }
+.scores-table tbody tr:nth-child(3) td:first-child { color: #e8a165; }
+
+/* Petit écran : moins d'espace dans les cases */
+@media (max-width: 760px) {
+  .scores-table th,
+  .scores-table td {
+    padding: var(--space-s) var(--space-xs);
+    font-size: var(--fs-s);
+  }
+}
+
 
 /* ---------------------------------------------------------
    8. ÉCRAN DE JEU
